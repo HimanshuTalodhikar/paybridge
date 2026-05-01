@@ -1,0 +1,44 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin, RETAIN_UNIQUE
+      routes:
+        - id: merchant-service
+          uri: http://${MERCHANT_HOST:localhost}:8081
+          predicates:
+            - Path=/api/merchants/**
+        - id: order-service
+          uri: http://${ORDER_HOST:localhost}:8082
+          predicates:
+            - Path=/api/orders/**
+        - id: transaction-service
+          uri: http://${TRANSACTION_HOST:localhost}:8083
+          predicates:
+            - Path=/api/transactions/**
+        - id: payment-service
+          uri: http://${PAYMENT_HOST:localhost}:8084
+          predicates:
+            - Path=/api/payments/**
+        - id: wallet-service
+          uri: http://${WALLET_HOST:localhost}:8085
+          predicates:
+            - Path=/api/wallets/**
+        - id: settlement-service
+          uri: http://${SETTLEMENT_HOST:localhost}:8086
+          predicates:
+            - Path=/api/settlements/**
+        - id: webhook-service
+          uri: http://${WEBHOOK_HOST:localhost}:8087
+          predicates:
+            - Path=/api/webhooks/**
